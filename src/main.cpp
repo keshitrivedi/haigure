@@ -34,6 +34,7 @@ void OLEDSetup() {
 void OLEDLoop() {
   food.Draw();
   snake.Draw();
+  snake.Update();
 }
 
 void setup() {
