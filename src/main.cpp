@@ -1,13 +1,13 @@
-#include <stdlib.h>
-#include <time.h>
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SH110X.h>
 
+#include "Vector2.h"
 #include "grid.h"
 #include "display.h"
 #include "food.h"
+#include "snake.h"
 
 #define BTN 8
 
@@ -15,7 +15,9 @@
 // #define SCREEN_HEIGHT 64
 
 Adafruit_SH1106G display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+
 Food food = Food();
+Snake snake = Snake();
 
 void OLEDSetup() {
   if (!display.begin(0x3C, true)) {
@@ -31,10 +33,12 @@ void OLEDSetup() {
 
 void OLEDLoop() {
   food.Draw();
+  snake.Draw();
 }
 
 void setup() {
   Serial.begin(9600);
+  randomSeed(analogRead(A0));
 
   Serial.println("zinda");
   pinMode(LED_BUILTIN, OUTPUT);

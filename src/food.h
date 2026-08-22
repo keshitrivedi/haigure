@@ -1,15 +1,8 @@
 #pragma once
-
-#include <stdlib.h>
-#include <time.h>
+#include <Arduino.h>
 #include "grid.h"
 #include "display.h"
-
-struct Vector2
-{
-    int x, y;
-};
-
+#include "Vector2.h"
 
 class Food {
 public:
@@ -27,8 +20,8 @@ public:
     }
 
     Vector2 GenerateRandomPos() {
-        int x = rand() % (cellCountX - 1);
-        int y = rand() % (cellCountY - 1);
+        int x = random(cellCountX);
+        int y = random(cellCountY);
 
         return Vector2{x, y};
     }
