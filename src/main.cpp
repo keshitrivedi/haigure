@@ -1,10 +1,46 @@
+#include <stdlib.h>
+#include <time.h>
 #include <Arduino.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SH110X.h>
+
+#include "grid.h"
+#include "display.h"
+#include "food.h"
 
 #define BTN 8
 
+// #define SCREEN_WIDTH 128
+// #define SCREEN_HEIGHT 64
+
+Adafruit_SH1106G display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+Food food = Food();
+
+void OLEDSetup() {
+  if (!display.begin(0x3C, true)) {
+    Serial.println("SH1106 allocation failed");
+    for (;;);
+  }
+
+  display.clearDisplay();
+  display.setTextColor(SH110X_WHITE);
+  // display.print("Arey aap");
+  display.display();
+}
+
+void OLEDLoop() {
+  food.Draw();
+}
+
 void setup() {
+  Serial.begin(9600);
+
+  Serial.println("zinda");
   pinMode(LED_BUILTIN, OUTPUT);
   pinMode(BTN, INPUT_PULLUP);
+
+  OLEDSetup();
 }
 
 void loop() {
@@ -12,11 +48,12 @@ void loop() {
   int btnState = digitalRead(BTN);
 
   if (btnState == HIGH) {
-    Serial.println("pressed");
     digitalWrite(LED_BUILTIN, LOW); // its ulta
   } else {
     digitalWrite(LED_BUILTIN, HIGH);
   }
+
+  OLEDLoop();
 
   // digitalWrite(LED_BUILTIN, HIGH);
   // delay(1000);
