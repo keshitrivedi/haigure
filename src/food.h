@@ -15,7 +15,7 @@ public:
     void Draw() {
         // rectangle(x, y, w, h)
         display.fillRect(position.x * cellSize, position.y * cellSize, cellSize, cellSize, SH110X_WHITE);
-        display.display();
+        // display.display();
         Serial.println("rectangwel");
     }
 

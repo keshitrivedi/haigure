@@ -30,10 +30,10 @@ void BtnInit() {
     pinMode(BTN_DOWN, INPUT_PULLUP);
 }
 
-Direction ReadInput() {
-    if (digitalRead(BTN_RIGHT) == LOW) return RIGHT;
-    if (digitalRead(BTN_LEFT) == LOW) return LEFT;
-    if (digitalRead(BTN_UP) == LOW) return UP;
-    if (digitalRead(BTN_DOWN) == LOW) return DOWN;
+Direction ReadInput(Direction prevInput) {
+    if ((digitalRead(BTN_RIGHT) == LOW) && (prevInput != LEFT)) return RIGHT;
+    if ((digitalRead(BTN_LEFT) == LOW) && (prevInput != RIGHT)) return LEFT;
+    if ((digitalRead(BTN_UP) == LOW) && (prevInput != DOWN)) return UP;
+    if ((digitalRead(BTN_DOWN) == LOW) && (prevInput != UP)) return DOWN;
     return DIRECTION_COUNT;
 }

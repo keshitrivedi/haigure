@@ -13,10 +13,15 @@
 // #define SCREEN_WIDTH 128
 // #define SCREEN_HEIGHT 64
 
+unsigned long lastMoveTime = 0;
+const unsigned long moveInterval = 200;
+
 Adafruit_SH1106G display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
 Food food = Food();
 Snake snake = Snake();
+
+Direction prevInput = RIGHT;
 
 void OLEDSetup() {
   if (!display.begin(0x3C, true)) {
@@ -31,14 +36,26 @@ void OLEDSetup() {
 }
 
 void OLEDLoop() {
-  Direction input = ReadInput();
+  Direction input = ReadInput(prevInput);
   if (input != DIRECTION_COUNT) {
     snake.dirn = DirVec[input];
+    prevInput = input;
   }
 
-  food.Draw();
-  snake.Draw();
-  snake.Move(snake.dirn);
+  if (millis() - lastMoveTime >= moveInterval) {
+    lastMoveTime = millis();
+    snake.Move(snake.dirn);
+
+    if (snake.body[0] == food.position) {
+      snake.Grow();
+      food.position = food.GenerateRandomPos();
+    }
+
+    display.clearDisplay();
+    food.Draw();
+    snake.Draw();
+    display.display();
+  }
 }
 
 void setup() {

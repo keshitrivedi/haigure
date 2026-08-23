@@ -10,11 +10,11 @@ public:
     int maxSnakeLength = 64;
     int currentSnakeLength = 3;
 
-    Vector2 body[3] = {{6, 9}, {5, 9}, {4, 9}};
+    Vector2 body[64] = {{6, 9}, {5, 9}, {4, 9}};
     Vector2 dirn = {1, 0};
 
     void Draw() {
-        display.clearDisplay();
+        // display.clearDisplay();
         for (int i = 0; i < currentSnakeLength; i++) {
             int x = body[i].x;
             int y = body[i].y;
@@ -31,5 +31,12 @@ public:
 
         body[0].x += dir.x;
         body[0].y += dir.y;
+    }
+
+    void Grow() {
+        if (currentSnakeLength < maxSnakeLength) {
+            body[currentSnakeLength] = body[currentSnakeLength - 1];
+            currentSnakeLength++;
+        }
     }
 };
