@@ -8,8 +8,7 @@
 #include "display.h"
 #include "food.h"
 #include "snake.h"
-
-#define BTN 8
+#include "inputhandle.h"
 
 // #define SCREEN_WIDTH 128
 // #define SCREEN_HEIGHT 64
@@ -28,13 +27,18 @@ void OLEDSetup() {
   display.clearDisplay();
   display.setTextColor(SH110X_WHITE);
   // display.print("Arey aap");
-  display.display();
+  // display.display();
 }
 
 void OLEDLoop() {
+  Direction input = ReadInput();
+  if (input != DIRECTION_COUNT) {
+    snake.dirn = DirVec[input];
+  }
+
   food.Draw();
   snake.Draw();
-  snake.Move({1, 0});
+  snake.Move(snake.dirn);
 }
 
 void setup() {
@@ -43,20 +47,22 @@ void setup() {
 
   Serial.println("zinda");
   pinMode(LED_BUILTIN, OUTPUT);
-  pinMode(BTN, INPUT_PULLUP);
+  // pinMode(RIGHT, INPUT_PULLUP);
+
+  BtnInit();
 
   OLEDSetup();
 }
 
 void loop() {
+  
   OLEDLoop();
-  int btnState = digitalRead(BTN);
-
-  if (btnState == HIGH) {
-    digitalWrite(LED_BUILTIN, LOW); // its ulta
-  } else {
-    digitalWrite(LED_BUILTIN, HIGH);
-  }
+  
+  // if (btnState == HIGH) {
+  //   digitalWrite(LED_BUILTIN, LOW); // its ulta
+  // } else {
+  //   digitalWrite(LED_BUILTIN, HIGH);
+  // }
 
   // digitalWrite(LED_BUILTIN, HIGH);
   // delay(1000);
