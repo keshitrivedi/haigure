@@ -1,5 +1,6 @@
 #pragma once
 
+#include <Arduino.h>
 #include "Vector2.h"
 #include "display.h"
 #include "grid.h"
@@ -13,24 +14,22 @@ public:
     Vector2 dirn = {1, 0};
 
     void Draw() {
+        display.clearDisplay();
         for (int i = 0; i < currentSnakeLength; i++) {
             int x = body[i].x;
             int y = body[i].y;
             
             display.fillRoundRect(x * cellSize, y * cellSize, cellSize, cellSize, 1, SH110X_WHITE);
         }
+        Serial.println("done drawing");
     }
 
     void Move(Vector2 dir) {
-        for (int i = currentSnakeLength-2; i >= 0; i--) {
-            body[i] = body[i+1];
+        for (int i = currentSnakeLength - 1; i > 0; i--) {
+            body[i] = body[i - 1];
         }
 
-        body[currentSnakeLength-1].x = dir.x+1;
-        body[currentSnakeLength-1].y = dir.y+1;
-    }
-
-    void Update() {
-        Move(dirn);
+        body[0].x += dir.x;
+        body[0].y += dir.y;
     }
 };

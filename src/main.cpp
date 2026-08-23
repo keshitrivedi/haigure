@@ -34,7 +34,7 @@ void OLEDSetup() {
 void OLEDLoop() {
   food.Draw();
   snake.Draw();
-  snake.Update();
+  snake.Move({1, 0});
 }
 
 void setup() {
@@ -49,7 +49,7 @@ void setup() {
 }
 
 void loop() {
-
+  OLEDLoop();
   int btnState = digitalRead(BTN);
 
   if (btnState == HIGH) {
@@ -57,8 +57,6 @@ void loop() {
   } else {
     digitalWrite(LED_BUILTIN, HIGH);
   }
-
-  OLEDLoop();
 
   // digitalWrite(LED_BUILTIN, HIGH);
   // delay(1000);
