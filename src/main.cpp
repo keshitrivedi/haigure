@@ -18,8 +18,8 @@ const unsigned long moveInterval = 200;
 
 Adafruit_SH1106G display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
-Food food = Food();
 Snake snake = Snake();
+Food food = Food();
 
 Direction prevInput = RIGHT;
 
@@ -48,7 +48,7 @@ void OLEDLoop() {
 
     if (snake.body[0] == food.position) {
       snake.Grow();
-      food.position = food.GenerateRandomPos();
+      food.position = food.GenerateRandomPos(snake.body, 15);
     }
 
     display.clearDisplay();

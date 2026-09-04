@@ -7,10 +7,10 @@
 
 class Snake {
 public:
-    int maxSnakeLength = 64;
+    int maxSnakeLength = 15;
     int currentSnakeLength = 3;
 
-    Vector2 body[64] = {{6, 9}, {5, 9}, {4, 9}};
+    Vector2 body[15] = {{6, 9}, {5, 9}, {4, 9}};
     Vector2 dirn = {1, 0};
 
     void Draw() {
@@ -31,6 +31,9 @@ public:
 
         body[0].x += dir.x;
         body[0].y += dir.y;
+
+        body[0].x = (body[0].x + cellCountX) % cellCountX;
+        body[0].y = (body[0].y + cellCountY) % cellCountY;
     }
 
     void Grow() {
@@ -38,5 +41,14 @@ public:
             body[currentSnakeLength] = body[currentSnakeLength - 1];
             currentSnakeLength++;
         }
+    }
+
+    bool Over() {
+        for (int i = 0; i < currentSnakeLength; i++) {
+            if (body[0] == body[i]) {
+                return true;
+            }
+        }
+        return false;
     }
 };
